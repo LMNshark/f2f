@@ -1,0 +1,23 @@
+---
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<a class="button" href={href}><slot /> <span class="arrow" aria-hidden="true">→</span></a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    background: var(--coral);
+    color: var(--ivory);
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    box-shadow: 0 9px 22px rgb(170 85 72 / 0.24);
+  }
+  .arrow { font-size: 20px; line-height: 1; transition: transform 0.2s; }
+  .button:hover .arrow { transform: translateX(4px); }
+</style>

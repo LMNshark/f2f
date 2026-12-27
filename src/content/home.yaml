@@ -1,0 +1,51 @@
+# All the words on the home page.
+# Wrap words in *asterisks* to give them the italic color emphasis.
+
+seo:
+  title: Friction to Flow — UX Consulting by Lorrianne, Seattle
+  description: Seattle-based UX leader helping teams uncover user needs, align on strategy, and design people-first products.
+
+hero:
+  eyebrow: UX Consulting · Seattle
+  # Each item is one line of the headline.
+  headline:
+    - Turn *friction*
+    - into *flow.*
+  intro: I help organizations uncover what their users and partners truly need — then design products and services that exceed expectations.
+  button: Get in touch
+  link: See how I help
+  portraitAlt: Lorrianne, UX consultant, on a cliff path with the sea and a lighthouse behind
+
+services:
+  title: Strategy and craft, *in balance.*
+  # icon can be: search, compass, pencil, people
+  items:
+    - icon: search
+      title: User & partner research
+      text: Uncover the real needs behind behavior, so decisions rest on evidence, not guesses.
+    - icon: compass
+      title: Experience strategy
+      text: Align teams around a clear strategic vision for products and services.
+    - icon: pencil
+      title: Hands-on design
+      text: From flows to polished interfaces — strategy that actually ships.
+    - icon: people
+      title: Collaborative workshops
+      text: Bring diverse perspectives together to build shared vision and momentum.
+
+about:
+  eyebrow: About
+  title: Decades of putting people first.
+  paragraphs:
+    - I'm a Seattle-based UX leader who has spent decades shaping digital products and services. I balance high-level strategy with hands-on design and research to deliver data-driven, impactful solutions.
+    - Collaboration is at the heart of my work — the best solutions emerge from diverse perspectives and shared vision.
+  signature: — Lorrianne
+
+quote:
+  text: “Specialization is for insects.”
+  attribution: — Robert A. Heinlein
+
+contact:
+  title: Ready to elevate your *customer experience?*
+  intro: Tell me about your product, your team, and where things feel stuck. I'd love to help.
+  button: Get in touch

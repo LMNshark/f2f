@@ -1,0 +1,44 @@
+---
+interface Props { nav: { label: string; href: string }[] }
+const { nav } = Astro.props;
+---
+<header class="container">
+  <a class="brand" href="/" aria-label="Friction to Flow home">Friction <em>to</em> Flow</a>
+  <nav aria-label="Main">
+    {nav.map((item) => <a class="link" href={item.href}>{item.label}</a>)}
+    <a class="cta" href="/#contact">Get in touch</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 24px;
+  }
+  .brand {
+    font: 400 26px/1.2 var(--serif);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand em { color: var(--coral); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; font-size: 14px; }
+  nav a { text-decoration: none; }
+  .link { padding-block: 8px; color: var(--slate); }
+  .link:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+  .cta {
+    padding: 8px 17px;
+    border: 1px solid rgb(19 33 57 / 0.28);
+    border-radius: 999px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cta:hover { background: var(--navy); color: var(--cream); }
+  @media (max-width: 480px) {
+    nav { width: 100%; justify-content: space-between; }
+  }
+</style>

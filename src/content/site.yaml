@@ -1,0 +1,11 @@
+# Site-wide settings: used on every page.
+name: Friction to Flow
+email: info@frictiontoflow.com
+location: Seattle, WA
+
+# Menu links, in order. The "Get in touch" button is always shown last.
+nav:
+  - label: Services
+    href: /#services
+  - label: About
+    href: /#about

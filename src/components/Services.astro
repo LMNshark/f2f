@@ -1,0 +1,63 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { emphasis } from '../lib/emphasis';
+
+type Props = CollectionEntry<'home'>['data']['services'];
+const { title, items } = Astro.props;
+
+// To add an icon: add its SVG shapes here and its name in src/content.config.ts.
+const icons = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+  pencil: '<path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z"/><path d="m14 6.5 3 3"/>',
+  people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+};
+---
+<section id="services" aria-labelledby="services-title">
+  <div class="container">
+    <h2 id="services-title" set:html={emphasis(title)} />
+    <div class="grid">
+      {items.map((item) => (
+        <article>
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[item.icon]} />
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section { padding-block: var(--section-space); border-block: 1px solid var(--border); background: var(--ivory); }
+  h2 { max-width: 720px; }
+  h2 :global(em) { color: var(--steel); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    overflow: hidden;
+    margin-top: 54px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--border);
+  }
+  article { padding: 32px; background: var(--ivory); transition: background 0.2s; }
+  article:hover { background: var(--powder-light); }
+  svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: var(--coral);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+  }
+  h3 { margin-top: 19px; font-size: 26px; line-height: 1.2; }
+  p { margin-top: 8px; color: var(--slate); line-height: 1.65; }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; margin-top: 38px; }
+    article { padding: 28px; }
+  }
+</style>
