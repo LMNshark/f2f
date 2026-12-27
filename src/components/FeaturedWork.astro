@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { emphasis } from '../lib/emphasis';
+import { getWork } from '../lib/work';
+import WorkGrid from './WorkGrid.astro';
+
+type Props = CollectionEntry<'home'>['data']['work'];
+const { title, link } = Astro.props;
+const projects = (await getWork()).filter(({ data }) => data.featured);
+---
+<section id="work" class="container" aria-labelledby="work-title">
+  <div class="top">
+    <h2 id="work-title" set:html={emphasis(title)} />
+    <a href="/work/">{link}</a>
+  </div>
+  <WorkGrid projects={projects} heading="h3" />
+</section>
+
+<style>
+  section { padding-top: var(--section-space); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 48px; }
+  h2 :global(em) { color: var(--steel); }
+  a { padding-block: 8px; font-size: 14px; font-weight: 500; text-underline-offset: 4px; }
+</style>

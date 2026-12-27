@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
 import About from '../components/About.astro';
 import Quote from '../components/Quote.astro';
 import Contact from '../components/Contact.astro';
@@ -13,6 +14,7 @@ const { data: home } = (await getEntry('home', 'home'))!;
 <Base {...home.seo}>
   <Hero {...home.hero} />
   <Services {...home.services} />
+  <FeaturedWork {...home.work} />
   <About {...home.about} />
   <Quote {...home.quote} />
   <Contact {...home.contact} />

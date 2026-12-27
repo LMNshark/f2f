@@ -5,6 +5,8 @@ location: Seattle, WA
 
 # Menu links, in order. The "Get in touch" button is always shown last.
 nav:
+  - label: Work
+    href: /work/
   - label: Services
     href: /#services
   - label: About

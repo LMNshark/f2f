@@ -7,6 +7,7 @@ A work-related website and portfolio, built with [Astro](https://astro.build).
 | To change | Edit |
 | --- | --- |
 | Words on the home page | `src/content/home.yaml` |
+| A case study | its file in `src/content/work/` |
 | Email, location, menu links | `src/content/site.yaml` |
 | Colors, fonts, spacing | the top of `src/styles/global.css` |
 | Which sections appear, and their order | `src/pages/index.astro` |
@@ -14,6 +15,19 @@ A work-related website and portfolio, built with [Astro](https://astro.build).
 | The portrait | replace `src/assets/portrait.jpg` |
 
 In headings, wrap words in `*asterisks*` for the italic color emphasis.
+
+## Case studies
+
+Each case study is one Markdown file in `src/content/work/`. The top of the
+file sets its title, summary, cover picture, position (`order`) and whether it
+appears on the home page (`featured`). To add one, copy an existing file; its
+file name becomes the web address.
+
+Pictures live in `src/assets/work/<case study>/`. In the text:
+
+- `![Description](path)` adds a picture. Always write a description.
+- `*Caption*` on the line straight after a picture becomes its caption.
+- Pictures on consecutive lines sit side by side.
 
 ## Commands
 

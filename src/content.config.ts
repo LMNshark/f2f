@@ -38,6 +38,7 @@ const home = defineCollection({
         }),
       ),
     }),
+    work: z.object({ title: z.string(), link: z.string() }),
     about: z.object({
       eyebrow: z.string(),
       title: z.string(),
@@ -49,4 +50,18 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { site, home };
+// One Markdown file per case study in src/content/work.
+const work = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/work' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      cover: image(),
+      coverAlt: z.string(),
+      order: z.number(),
+      featured: z.boolean().default(false),
+    }),
+});
+
+export const collections = { site, home, work };

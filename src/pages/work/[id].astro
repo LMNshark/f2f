@@ -1,0 +1,74 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import { getWork } from '../../lib/work';
+
+export async function getStaticPaths() {
+  const all = await getWork();
+  return all.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: all[(i + 1) % all.length]! },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const { data: home } = (await getEntry('home', 'home'))!;
+---
+<Base title={`${project.data.title} — Friction to Flow`} description={project.data.summary} image={project.data.cover}>
+  <article class="container">
+    <header>
+      <p class="eyebrow">Case study</p>
+      <h1>{project.data.title}</h1>
+      <p class="summary">{project.data.summary}</p>
+    </header>
+    <div class="body"><Content /></div>
+    <nav aria-label="Case studies">
+      <a href="/work/">All projects</a>
+      <a href={`/work/${next.id}/`}>Next: {next.data.title}</a>
+    </nav>
+  </article>
+  <Contact {...home.contact} />
+</Base>
+
+<script>
+  // Each picture links to its full-size version, for detailed maps and screens.
+  for (const img of document.querySelectorAll<HTMLImageElement>('.body img')) {
+    const link = document.createElement('a');
+    link.href = img.src;
+    img.replaceWith(link);
+    link.append(img);
+  }
+</script>
+
+<style>
+  article { padding-block: 56px var(--section-space); }
+  header { max-width: 960px; margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+  h1 { max-width: 860px; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; }
+  .summary { max-width: 650px; margin-top: 24px; color: var(--slate); font-size: 20px; }
+
+  .body { color: var(--slate); font-size: 18px; line-height: 1.7; }
+  /* Text keeps a comfortable reading width; pictures may run wider. */
+  .body :global(> *) { max-width: 720px; margin: 0 0 24px; }
+  .body :global(h2) { margin: 64px 0 20px; color: var(--navy); font-size: clamp(34px, 4vw, 44px); }
+  .body :global(h3) { margin: 40px 0 12px; color: var(--navy); font-size: 26px; line-height: 1.2; }
+  .body :global(ul) { padding-left: 22px; }
+  .body :global(li + li) { margin-top: 8px; }
+  .body :global(li::marker) { color: var(--steel); }
+  .body :global(strong) { color: var(--navy); font-weight: 600; }
+  .body :global(blockquote) { margin-block: 40px; padding-left: 28px; border-left: 4px solid var(--border); color: var(--navy); }
+  .body :global(blockquote p) { font: italic 400 26px/1.4 var(--serif); }
+  .body :global(blockquote p + p) { margin-top: 12px; color: var(--slate); font: 400 14px/1.6 var(--sans); }
+
+  /* Pictures: one alone, or several side by side. */
+  .body :global(p:has(img)) { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; max-width: 960px; margin-block: 36px; }
+  .body :global(p > a:has(img)) { flex: 0 1 auto; min-width: 0; }
+  .body :global(p > a:not(:only-of-type)) { flex: 1 1 260px; }
+  .body :global(img) { max-height: 760px; width: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+  .body :global(p > a:not(:only-of-type) img) { width: 100%; max-height: 560px; object-fit: cover; object-position: top; }
+  .body :global(p:has(img) > em) { flex-basis: 100%; margin-top: -8px; font-size: 14px; font-style: normal; }
+
+  nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--border); font-weight: 500; }
+  nav a { text-underline-offset: 4px; }
+</style>

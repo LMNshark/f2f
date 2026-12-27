@@ -14,7 +14,7 @@ hero:
   intro: I help organizations uncover what their users and partners truly need — then design products and services that exceed expectations.
   button: Get in touch
   link: See how I help
-  portraitAlt: Lorrianne, UX consultant, on a cliff path with the sea and a lighthouse behind
+  portraitAlt: Lorrianne in a spotted raincoat on a cliff in the South Downs, UK
 
 services:
   title: Strategy and craft, *in balance.*
@@ -32,6 +32,11 @@ services:
     - icon: people
       title: Collaborative workshops
       text: Bring diverse perspectives together to build shared vision and momentum.
+
+# Shows the case studies marked "featured: true" in src/content/work.
+work:
+  title: Selected *work.*
+  link: See all projects
 
 about:
   eyebrow: About

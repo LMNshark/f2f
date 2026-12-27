@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { projects: CollectionEntry<'work'>[]; heading?: 'h2' | 'h3' }
+const { projects, heading: Heading = 'h2' } = Astro.props;
+---
+<ul>
+  {projects.map(({ id, data }) => (
+    <li>
+      <Image src={data.cover} alt="" widths={[400, 700, 1100]} sizes="(max-width: 640px) 100vw, 560px" />
+      <div class="text">
+        <Heading class="title"><a href={`/work/${id}/`}>{data.title}</a></Heading>
+        <p>{data.summary}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
+  li {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--ivory);
+    transition: background 0.2s;
+  }
+  li:hover { background: var(--powder-light); }
+  li:focus-within { outline: 3px solid var(--steel); outline-offset: 5px; }
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    object-fit: cover;
+    object-position: top;
+  }
+  .text { padding: 28px; }
+  .title { font-size: 28px; line-height: 1.2; }
+  a { text-decoration: none; }
+  a:focus-visible { outline: none; }
+  /* Makes the whole card clickable. */
+  a::after { position: absolute; inset: 0; content: ''; }
+  li:hover a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  p { margin-top: 8px; color: var(--slate); }
+  @media (max-width: 640px) { ul { grid-template-columns: 1fr; gap: 24px; } }
+</style>

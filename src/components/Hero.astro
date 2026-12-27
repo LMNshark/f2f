@@ -21,7 +21,7 @@ const { eyebrow, headline, intro, button, link, portraitAlt } = Astro.props;
     </div>
   </div>
   <div class="portrait rise">
-    <Image src={portrait} alt={portraitAlt} loading="eager" fetchpriority="high" quality="high" />
+    <Image src={portrait} alt={portraitAlt} widths={[600, 900, 1200, 1800]} sizes="(max-width: 800px) 800px, 760px" loading="eager" fetchpriority="high" quality="high" />
   </div>
 </section>
 

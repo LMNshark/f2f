@@ -5,6 +5,7 @@ import '@fontsource/work-sans/latin-400.css';
 import '@fontsource/work-sans/latin-500.css';
 import '@fontsource/work-sans/latin-600.css';
 import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
@@ -13,11 +14,13 @@ import portrait from '../assets/portrait.jpg';
 interface Props {
   title: string;
   description: string;
+  /** Picture shown when the page is shared. Defaults to the portrait. */
+  image?: ImageMetadata;
 }
-const { title, description } = Astro.props;
+const { title, description, image = portrait } = Astro.props;
 const { data: site } = (await getEntry('site', 'site'))!;
 const url = new URL(Astro.url.pathname, Astro.site);
-const social = await getImage({ src: portrait, format: 'jpg' });
+const social = await getImage({ src: image, width: 1200, format: 'jpg' });
 ---
 <!doctype html>
 <html lang="en">
