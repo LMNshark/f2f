@@ -1,6 +1,6 @@
 ---
-// Netlify finds this form when it publishes the site, then collects and
-// emails the messages. Renaming the form starts a new, separate inbox.
+// Netlify detects this form at deploy time and adds its hidden form-name field.
+// Keep the name stable so submissions go to the same form in Netlify.
 import type { CollectionEntry } from 'astro:content';
 import Button from './Button.astro';
 
@@ -8,7 +8,6 @@ type Props = CollectionEntry<'home'>['data']['contact']['form'];
 const { name, email, message, button } = Astro.props;
 ---
 <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
-  <input type="hidden" name="form-name" value="contact" />
   <!-- Hidden from people; only spam robots fill it in. -->
   <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
   <p>
