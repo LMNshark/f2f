@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { url } from '../lib/url';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props { projects: CollectionEntry<'work'>[]; heading?: 'h2' | 'h3' }
@@ -11,7 +10,7 @@ const { projects, heading: Heading = 'h2' } = Astro.props;
     <li>
       <Image src={data.cover} alt="" widths={[400, 700, 1100]} sizes="(max-width: 640px) 100vw, 560px" />
       <div class="text">
-        <Heading class="title"><a href={url(`/work/${id}/`)}>{data.title}</a></Heading>
+        <Heading class="title"><a href={`/work/${id}/`}>{data.title}</a></Heading>
         <p>{data.summary}</p>
       </div>
     </li>

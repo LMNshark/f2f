@@ -1,0 +1,53 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.24.0"
+
+# Keeps links to the old WordPress pages working after the domain moves.
+
+[[redirects]]
+  from = "/contact"
+  to = "/#contact"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/work/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-2"
+  to = "/work/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/launching-qualified-health-plans"
+  to = "/work/launching-qualified-health-plans/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/demystifying-the-caregiver-enrollment-experience"
+  to = "/work/caregiver-enrollment-experience/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/addressing-physician-burnout"
+  to = "/work/addressing-physician-burnout/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/scaling-mental-health-services"
+  to = "/work/scaling-mental-health-services/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/camr-2"
+  to = "/work/medicare-research/"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio/medicare-recommendation-tool"
+  to = "/work/medicare-recommendation-tool/"
+  status = 301

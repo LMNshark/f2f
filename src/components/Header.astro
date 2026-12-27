@@ -1,14 +1,12 @@
 ---
-import { url } from '../lib/url';
-
 interface Props { nav: { label: string; href: string }[] }
 const { nav } = Astro.props;
 ---
 <header class="container">
-  <a class="brand" href={url('/')} aria-label="Friction to Flow home">Friction <em>to</em> Flow</a>
+  <a class="brand" href="/" aria-label="Friction to Flow home">Friction <em>to</em> Flow</a>
   <nav aria-label="Main">
-    {nav.map((item) => <a class="link" href={url(item.href)}>{item.label}</a>)}
-    <a class="cta" href={url('/#contact')}>Get in touch</a>
+    {nav.map((item) => <a class="link" href={item.href}>{item.label}</a>)}
+    <a class="cta" href="/#contact">Get in touch</a>
   </nav>
 </header>
 

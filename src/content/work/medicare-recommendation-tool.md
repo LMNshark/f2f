@@ -7,7 +7,7 @@ order: 6
 featured: false
 ---
 
-Inspired by our [CAMR research](../medicare-research/), we set out to create a solution for our Guidance seeker persona. Guidance seekers are often overwhelmed when presented with the details of a Medicare plan and are more likely to call a broker for help.
+Inspired by our [CAMR research](/work/medicare-research/), we set out to create a solution for our Guidance seeker persona. Guidance seekers are often overwhelmed when presented with the details of a Medicare plan and are more likely to call a broker for help.
 
 ![Persona sheet for Joyce Davis, 64, a guidance seeker](../../assets/work/medicare-recommendation-tool/medicare-persona-researcher-joyce-v3-copy.jpg)
 

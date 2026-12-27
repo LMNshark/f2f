@@ -31,9 +31,8 @@ Pictures live in `src/assets/work/<case study>/`. In the text:
 
 ## Publishing
 
-Every change to the `main` branch publishes the site automatically
-(`.github/workflows/deploy.yml`). It takes a minute or two; the Actions tab
-on GitHub shows progress.
+Netlify publishes the site whenever the `main` branch changes. Its settings,
+including redirects from the old WordPress addresses, are in `netlify.toml`.
 
 ## Commands
 
