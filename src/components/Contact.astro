@@ -2,16 +2,18 @@
 import { getEntry, type CollectionEntry } from 'astro:content';
 import { emphasis } from '../lib/emphasis';
 import Button from './Button.astro';
+import ContactForm from './ContactForm.astro';
 
-type Props = CollectionEntry<'home'>['data']['contact'];
-const { title, intro, button } = Astro.props;
+// The home page shows the form; other pages show a button that leads to it.
+type Props = CollectionEntry<'home'>['data']['contact'] & { showForm?: boolean };
+const { title, intro, button, form, showForm = false } = Astro.props;
 const { data: site } = (await getEntry('site', 'site'))!;
 ---
 <section id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title" set:html={emphasis(title)} />
   <p class="intro">{intro}</p>
-  <Button href={`mailto:${site.email}`}>{button}</Button>
-  <p class="email">{site.email}</p>
+  {showForm ? <ContactForm {...form} /> : <Button href="/#contact">{button}</Button>}
+  <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
   <p class="legal">© {new Date().getFullYear()} {site.name} · {site.location}</p>
 </section>
 
@@ -22,6 +24,7 @@ const { data: site } = (await getEntry('site', 'site'))!;
   h2 :global(em) { color: var(--coral); }
   .intro { max-width: 590px; margin: 24px auto 38px; color: var(--on-navy); font-size: 18px; line-height: 1.7; }
   .email { margin-top: 20px; color: var(--on-navy); }
+  .email a { text-underline-offset: 4px; }
   .legal { margin-top: 60px; color: var(--on-navy); font-size: 14px; }
   @media (max-width: 640px) { section { padding-top: 80px; } }
 </style>

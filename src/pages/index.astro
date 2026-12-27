@@ -17,5 +17,5 @@ const { data: home } = (await getEntry('home', 'home'))!;
   <FeaturedWork {...home.work} />
   <About {...home.about} />
   <Quote {...home.quote} />
-  <Contact {...home.contact} />
+  <Contact {...home.contact} showForm />
 </Base>

@@ -46,7 +46,13 @@ const home = defineCollection({
       signature: z.string(),
     }),
     quote: z.object({ text: z.string(), attribution: z.string() }),
-    contact: z.object({ title: z.string(), intro: z.string(), button: z.string() }),
+    contact: z.object({
+      title: z.string(),
+      intro: z.string(),
+      button: z.string(),
+      form: z.object({ name: z.string(), email: z.string(), message: z.string(), button: z.string() }),
+      thanks: z.object({ title: z.string(), text: z.string(), link: z.string() }),
+    }),
   }),
 });
 

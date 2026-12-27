@@ -34,6 +34,12 @@ Pictures live in `src/assets/work/<case study>/`. In the text:
 Netlify publishes the site whenever the `main` branch changes. Its settings,
 including redirects from the old WordPress addresses, are in `netlify.toml`.
 
+## Contact form
+
+Netlify collects the messages. In the Netlify project, turn on form detection
+under Forms, then add an email notification to be told about new messages.
+The labels and thank-you text are in `src/content/home.yaml`.
+
 ## Commands
 
 Needs Node 22.23.4 or newer.

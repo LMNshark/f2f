@@ -1,0 +1,47 @@
+---
+// Netlify finds this form when it publishes the site, then collects and
+// emails the messages. Renaming the form starts a new, separate inbox.
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+
+type Props = CollectionEntry<'home'>['data']['contact']['form'];
+const { name, email, message, button } = Astro.props;
+---
+<form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
+  <input type="hidden" name="form-name" value="contact" />
+  <!-- Hidden from people; only spam robots fill it in. -->
+  <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+  <p>
+    <label for="contact-name">{name}</label>
+    <input id="contact-name" name="name" autocomplete="name" required />
+  </p>
+  <p>
+    <label for="contact-email">{email}</label>
+    <input id="contact-email" name="email" type="email" autocomplete="email" required />
+  </p>
+  <p class="wide">
+    <label for="contact-message">{message}</label>
+    <textarea id="contact-message" name="message" rows="6" required></textarea>
+  </p>
+  <div class="wide submit"><Button>{button}</Button></div>
+</form>
+
+<style>
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 640px; margin-inline: auto; text-align: left; }
+  .wide { grid-column: 1 / -1; }
+  .submit { margin-top: 12px; text-align: center; }
+  label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; }
+  input, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--ivory);
+    color: var(--navy);
+    font: 400 16px/1.5 var(--sans);
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
+  @media (max-width: 560px) { form { grid-template-columns: 1fr; } }
+</style>

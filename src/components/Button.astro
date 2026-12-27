@@ -1,8 +1,10 @@
 ---
-interface Props { href: string }
+/** A link when given an href, otherwise a form's submit button. */
+interface Props { href?: string }
 const { href } = Astro.props;
+const Tag = href ? 'a' : 'button';
 ---
-<a class="button" href={href}><slot /> <span class="arrow" aria-hidden="true">→</span></a>
+<Tag class="button" href={href} type={href ? undefined : 'submit'}><slot /> <span class="arrow" aria-hidden="true">→</span></Tag>
 
 <style>
   .button {
@@ -10,12 +12,13 @@ const { href } = Astro.props;
     align-items: center;
     gap: 10px;
     padding: 15px 28px;
+    border: 0;
     border-radius: 999px;
     background: var(--coral);
     color: var(--ivory);
-    font-weight: 500;
-    line-height: 1.5;
+    font: 500 16px/1.5 var(--sans);
     text-decoration: none;
+    cursor: pointer;
     box-shadow: 0 9px 22px rgb(170 85 72 / 0.24);
   }
   .arrow { font-size: 20px; line-height: 1; transition: transform 0.2s; }

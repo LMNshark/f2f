@@ -54,3 +54,14 @@ contact:
   title: Ready to elevate your *customer experience?*
   intro: Tell me about your product, your team, and where things feel stuck. I'd love to help.
   button: Get in touch
+  # Labels on the contact form.
+  form:
+    name: Name
+    email: Email
+    message: Message
+    button: Send message
+  # The page people see after sending the form.
+  thanks:
+    title: Thank *you.*
+    text: Your message is on its way. I'll get back to you by email.
+    link: Back to the home page
