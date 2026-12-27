@@ -29,6 +29,12 @@ Pictures live in `src/assets/work/<case study>/`. In the text:
 - `*Caption*` on the line straight after a picture becomes its caption.
 - Pictures on consecutive lines sit side by side.
 
+## Publishing
+
+Every change to the `main` branch publishes the site automatically
+(`.github/workflows/deploy.yml`). It takes a minute or two; the Actions tab
+on GitHub shows progress.
+
 ## Commands
 
 Needs Node 22.23.4 or newer.

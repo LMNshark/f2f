@@ -8,6 +8,7 @@ import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
+import { url } from '../lib/url';
 import Header from '../components/Header.astro';
 import portrait from '../assets/portrait.jpg';
 
@@ -19,7 +20,7 @@ interface Props {
 }
 const { title, description, image = portrait } = Astro.props;
 const { data: site } = (await getEntry('site', 'site'))!;
-const url = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const social = await getImage({ src: image, width: 1200, format: 'jpg' });
 ---
 <!doctype html>
@@ -29,13 +30,13 @@ const social = await getImage({ src: image, width: 1200, format: 'jpg' });
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(social.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>

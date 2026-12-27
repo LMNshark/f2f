@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { emphasis } from '../lib/emphasis';
+import { url } from '../lib/url';
 import { getWork } from '../lib/work';
 import WorkGrid from './WorkGrid.astro';
 
@@ -11,7 +12,7 @@ const projects = (await getWork()).filter(({ data }) => data.featured);
 <section id="work" class="container" aria-labelledby="work-title">
   <div class="top">
     <h2 id="work-title" set:html={emphasis(title)} />
-    <a href="/work/">{link}</a>
+    <a href={url('/work/')}>{link}</a>
   </div>
   <WorkGrid projects={projects} heading="h3" />
 </section>
