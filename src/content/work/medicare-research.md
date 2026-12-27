@@ -1,10 +1,10 @@
 ---
 title: "CAMR: Comprehensive Actionable Medicare Research"
 summary: "In-home research into how seniors learn about, shop for and use Medicare."
-cover: ../../assets/work/medicare-research/group.png
-coverAlt: "Part of a customer journey map titled Aging into Medicare"
-order: 5
-featured: false
+cover: ../../assets/work/medicare-research/journey-map-example-medicare-copy-1.png
+coverAlt: "Customer journey map titled Aging into Medicare"
+order: 1
+featured: true
 ---
 
 > It’s just so complicated… Since I retired, sometimes I think maybe I should have continued to work and kept my insurance rather than have gone through all of this.

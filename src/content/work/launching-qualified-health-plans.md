@@ -3,8 +3,8 @@ title: "Launching Qualified Health Plans"
 summary: "Rebuilding the subsidy and application flow for Affordable Care Act plans at eHealth."
 cover: ../../assets/work/launching-qualified-health-plans/search-results.png
 coverAlt: "eHealth search results page listing health insurance plans"
-order: 1
-featured: true
+order: 5
+featured: false
 ---
 
 In 2013, eHealth was (and still is) the largest private health insurance exchange, enrolling over 3 million people. With the launch of the Affordable Care Act (Obamacare), all uninsured Americans were required to have major medical coverage or pay a penalty. It also provided subsidies to many who could not afford coverage on their own. This provided eHealth the opportunity to serve many more customers, but also made us dependent on the government for plan data, subsidy approvals, and other vital information. Healthcare.gov was a partner, but also a competitor for enrollments, which made for a complicated relationship.
