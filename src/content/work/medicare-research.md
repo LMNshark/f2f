@@ -16,7 +16,7 @@ At eHealth, we had acquired a Medicare business that quickly became the fastest-
 ## Project Goals
 
 - Identify the best ways to reach and speak to seniors
-- Use insights to inform new ways to increase online Medicare enrollments to x% by 2020
+- Use insights to inform new ways to increase online Medicare enrollments by 2020
 - Better understand where to target efforts for maximum ROI/ Lower COA
 - Learn best practices of what our competitors are doing
 
